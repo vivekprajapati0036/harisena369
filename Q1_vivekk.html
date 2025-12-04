@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Ragistration System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        /* ========== BASIC PAGE STYLE ========== */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* ========== FORM STYLE ========== */
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .gender-box {
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Hover effect */
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* ========== TABLE STYLE ========== */
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        /* Alternating row color */
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:nth-child(odd) {
+            background: #ffffff;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            input, select, button {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Student Ragistration System</h2>
+
+        <!-- ======== FORM ======== -->
+        <form id="studentForm">
+            <label>Student Name</label>
+            <input type="text" id="name">
+
+            <label>Email</label>
+            <input type="email" id="email">
+
+            <label>Mobile Number</label>
+            <input type="text" id="mobile">
+
+            <label>Course</label>
+            <select id="course">
+                <option value="">Select Course</option>
+                <option>BCA</option>
+                <option>BBA</option>
+                <option>BSc IT</option>
+                <option>MCA</option>
+            </select>
+
+            <label>Gender</label>
+            <div class="gender-box">
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <!-- ======== TABLE ======== -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Course</th>
+                    <th>Gender</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+        </table>
+
+    </div>
+
+    <!-- ========== JAVASCRIPT PART ========== -->
+    <script>
+        const form = document.getElementById("studentForm");
+        const table = document.getElementById("studentTable");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); // stop page reload
+
+            // Get values
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let mobile = document.getElementById("mobile").value;
+            let course = document.getElementById("course").value;
+            let gender = document.querySelector('input[name="gender"]:checked');
+
+            // Validation
+            if (name === "" || email === "" || mobile === "" || course === "" || gender === null) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            // Insert into table
+            let row = `
+                <tr>
+                    <td>${name}</td>
+                    <td>${email}</td>
+                    <td>${mobile}</td>
+                    <td>${course}</td>
+                    <td>${gender.value}</td>
+                </tr>
+            `;
+            table.innerHTML += row;
+
+            // Clear form
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
+<jviydefpond>KJ2f2lnkpen2</jviydefpond>s
